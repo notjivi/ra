@@ -1,0 +1,39 @@
+{
+  "schema": "aion-scenario/v1",
+  "title": "Session to partner integration demo",
+  "note": "These declared component paths are synthetic graph context for a demo. They are not evidence of a deployed system or verified network reachability.",
+  "services": [
+    {
+      "id": "session-edge",
+      "name": "Session edge",
+      "manifest": "vulnerable/services/session-edge/package.json",
+      "description": "Serializes cookie attributes at a session boundary."
+    },
+    {
+      "id": "partner-fetcher",
+      "name": "Partner fetcher",
+      "manifest": "vulnerable/services/partner-fetcher/requirements.txt",
+      "description": "Makes outbound requests to configured partner endpoints."
+    },
+    {
+      "id": "audit-worker",
+      "name": "Audit worker",
+      "manifest": "vulnerable/services/audit-worker/requirements.txt",
+      "description": "Consumes partner fetch results for audit processing."
+    }
+  ],
+  "connections": [
+    {
+      "from": "session-edge",
+      "to": "partner-fetcher",
+      "label": "SESSION CALLBACK",
+      "description": "Declared demo flow only."
+    },
+    {
+      "from": "partner-fetcher",
+      "to": "audit-worker",
+      "label": "FETCH RESULT",
+      "description": "Declared demo flow only."
+    }
+  ]
+}

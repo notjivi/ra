@@ -1,0 +1,9 @@
+{
+  "name": "session-edge-demo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Non-production dependency fixture for AION graph analysis",
+  "dependencies": {
+    "cookie": "0.4.1"
+  }
+}
