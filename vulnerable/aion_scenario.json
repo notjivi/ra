@@ -1,7 +1,7 @@
 {
   "schema": "aion-scenario/v1",
   "title": "Session to partner integration demo",
-  "note": "These declared component paths are synthetic graph context for a demo. They are not evidence of a deployed system or verified network reachability.",
+  "note": "All service names and connections below are synthetic graph context. They are not evidence of deployed components, network paths, or verified reachability.",
   "services": [
     {
       "id": "session-edge",
@@ -20,20 +20,68 @@
       "name": "Audit worker",
       "manifest": "vulnerable/services/audit-worker/requirements.txt",
       "description": "Consumes partner fetch results for audit processing."
+    },
+    {
+      "id": "webhook-relay",
+      "name": "Webhook relay",
+      "manifest": "vulnerable/services/webhook-relay/requirements.txt",
+      "description": "Forwards delivery results to configured webhook destinations."
+    },
+    {
+      "id": "inventory-sync",
+      "name": "Inventory sync",
+      "manifest": "vulnerable/services/inventory-sync/requirements.txt",
+      "description": "Fetches partner inventory for a scheduled synchronization."
+    },
+    {
+      "id": "notification-router",
+      "name": "Notification router",
+      "manifest": "vulnerable/services/notification-router/requirements.txt",
+      "description": "Fetches notification routing data from a partner endpoint."
+    },
+    {
+      "id": "report-exporter",
+      "name": "Report exporter",
+      "manifest": "vulnerable/services/report-exporter/requirements.txt",
+      "description": "Fetches report metadata before export."
     }
   ],
   "connections": [
     {
       "from": "session-edge",
       "to": "partner-fetcher",
-      "label": "SESSION CALLBACK",
-      "description": "Declared demo flow only."
+      "label": "SENDS SESSION CALLBACK",
+      "description": "Synthetic demo interaction; no deployed network connection is asserted."
     },
     {
       "from": "partner-fetcher",
       "to": "audit-worker",
-      "label": "FETCH RESULT",
-      "description": "Declared demo flow only."
+      "label": "FORWARDS FETCH RESULT",
+      "description": "Synthetic demo interaction; no deployed network connection is asserted."
+    },
+    {
+      "from": "webhook-relay",
+      "to": "audit-worker",
+      "label": "ENQUEUES DELIVERY RECEIPT",
+      "description": "Synthetic demo interaction; no deployed network connection is asserted."
+    },
+    {
+      "from": "inventory-sync",
+      "to": "partner-fetcher",
+      "label": "FETCHES PARTNER INVENTORY",
+      "description": "Synthetic demo interaction; no deployed network connection is asserted."
+    },
+    {
+      "from": "notification-router",
+      "to": "partner-fetcher",
+      "label": "FETCHES ROUTING DATA",
+      "description": "Synthetic demo interaction; no deployed network connection is asserted."
+    },
+    {
+      "from": "report-exporter",
+      "to": "audit-worker",
+      "label": "FETCHES AUDIT RESULTS",
+      "description": "Synthetic demo interaction; no deployed network connection is asserted."
     }
   ]
 }
