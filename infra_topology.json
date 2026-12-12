@@ -1,0 +1,19 @@
+{
+  "_comment": "AION Phase 2/3 test fixture — infrastructure topology. Feeds the Supply Chain & Topology ontology layer (Service, CAN_REACH) so the Quarantine Gate has real reachability edges to check proposed ChainLinks against. 'isolated-hr-portal' is included deliberately with no CAN_REACH edge, mirroring the doc's own Plain-LLM-vs-AION litmus test: a plain LLM will happily propose a chain into it, and the topology gate should reject that proposal with NO_NETWORK_PATH.",
+
+  "services": [
+    { "id": "svc-public-gateway", "name": "public-api-gateway", "package": "Flask", "package_version": "0.12.2" },
+    { "id": "svc-auth-service",   "name": "auth-service",       "package": "paramiko", "package_version": "2.4.1" },
+    { "id": "svc-internal-admin","name": "internal-admin-panel","package": "Django", "package_version": "2.2.0" },
+    { "id": "svc-config-loader", "name": "config-ingest-worker","package": "PyYAML", "package_version": "5.1" },
+    { "id": "isolated-hr-portal","name": "isolated-hr-portal",  "package": "requests", "package_version": "2.19.1" }
+  ],
+
+  "can_reach_edges": [
+    { "from": "svc-public-gateway", "to": "svc-auth-service",    "protocol": "https", "port": 443 },
+    { "from": "svc-auth-service",   "to": "svc-internal-admin",  "protocol": "https", "port": 8443 },
+    { "from": "svc-internal-admin", "to": "svc-config-loader",   "protocol": "tcp",   "port": 9000 }
+  ],
+
+  "_note_on_isolated_hr_portal": "No CAN_REACH edge connects isolated-hr-portal to anything else in this fixture — it sits on a separate VLAN with no route from the other services. A valid AION Phase 2 run must reject any ChainLink Gemini proposes into/out of it with NO_NETWORK_PATH."
+}

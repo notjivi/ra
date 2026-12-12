@@ -1,0 +1,20 @@
+# AION Phase 1 test fixture — SBOM-driven lazy ingestion demo
+# These are real packages pinned to older versions that have publicly
+# disclosed advisories in the OSV database (osv.dev). They exist only
+# so Phase 1's `POST /api/phase1/scan` has real CVEs to resolve via
+# the live OSV querybatch call — nothing here is exploit code, it's
+# just a dependency manifest.
+#
+# Swap in your own repo's requirements.txt for a real scan; this file
+# is for demoing/validating the pipeline end-to-end.
+
+Flask==0.12.2
+Django==2.2.0
+PyYAML==5.1
+requests==2.19.1
+urllib3==1.24.1
+Pillow==8.1.0
+Jinja2==2.10
+paramiko==2.4.1
+cryptography==2.3
+Werkzeug==0.15.4
